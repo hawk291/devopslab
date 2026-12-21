@@ -1,6 +1,6 @@
-Task 2: Restore last MySQL dump from aws s3
+# Task 2: Create a Jenkins job that restores the latest MySQL dump from AWS S3 to the MySQL server.
 
- This task logically continues task1 (save MySQL dump to S3). Here we create a Jenkins job that restores the MySQL dump from AWS S3 into a MySQL database running inside Docker. In my setup, Docker runs on the Jenkins agent.
+This task logically continues task1 (save MySQL dump to S3). Here we create a Jenkins job that restores the MySQL dump from AWS S3 into a MySQL database running inside Docker. In my setup, Docker runs on the Jenkins agent.
 
 Challenges:
 - discovered aws s3api as a way to sort s3 objects
