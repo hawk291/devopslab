@@ -1,6 +1,10 @@
+resource "random_id" "suffix" {
+    byte_length = 4
+}
+
 # create a Security Group (SG)
-resource "aws_vpc_security_group" "allow_https" {
-  name        = var.sg_name
+resource "aws_security_group" "allow_https" {
+  name        = "${var.sg_name}-${random_id.suffix.hex}"
   description = "Allow https inbound and outbound traffic"
   vpc_id      = var.vpc_id
 }
@@ -22,9 +26,14 @@ resource "aws_vpc_security_group_egress_rule" "allow_egress_https" {
 }
 
 # create an Elastic Network Interface (ENI)
-resource "aws_network_interface" "dev1" {
+resource "aws_network_interface" "dev-eni" {
+  count           = var.net_interface_count
   subnet_id       = var.subnet_id
   private_ips     = var.private_ips
-  security_groups = [aws_vpc_security_group.allow_https.id]
+  security_groups = [aws_security_group.allow_https.id]
+
+  tags = {
+    Name = "dev-eni-${count.index}-${random_id.suffix.hex}"
+  }
 }
 

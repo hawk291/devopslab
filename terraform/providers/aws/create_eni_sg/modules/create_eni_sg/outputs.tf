@@ -1,2 +1,0 @@
-# MODULE'S OUTPUT
-# TODO
